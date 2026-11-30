@@ -7,7 +7,7 @@ appUrl: "https://dev-oops-you.vercel.app/"
 presentation:
   category: "함께 보는 추첨 미니게임"
   tagline: "누가 걸릴지는 끝까지 모른다"
-  cover: "/images/projects/oops-you.svg"
+  cover: "/images/projects/oops-you.webp"
   accent: "#b6402c"
   action: "오늘의 주인공 뽑기"
   highlights: [2~16명 함께, 미니게임 4종, 한 기기로 플레이]

@@ -7,7 +7,7 @@ appUrl: "https://dev-board-base-ball.vercel.app/"
 presentation:
   category: "야구 보드게임"
   tagline: "한 공의 수싸움부터 한 주의 리그까지"
-  cover: "/images/projects/board-base-ball.svg"
+  cover: "/images/projects/board-base-ball.webp"
   accent: "#205b43"
   action: "야구 한 판 시작"
   highlights: [온라인 1:1, 내 팀 편성, 주간 감독 리그]

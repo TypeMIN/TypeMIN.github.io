@@ -7,7 +7,7 @@ appUrl: "https://dev-ninja-survival.vercel.app/"
 presentation:
   category: "무한 성장 서바이벌"
   tagline: "다섯 무기로 버티는 수련의 숲"
-  cover: "/images/projects/ninja-survival.svg"
+  cover: "/images/projects/ninja-survival.webp"
   accent: "#376248"
   action: "수련 시작하기"
   highlights: [캐릭터 15종, 무기 5종 조합, 생존 순위]

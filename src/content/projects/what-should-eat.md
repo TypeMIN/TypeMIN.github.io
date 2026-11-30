@@ -7,7 +7,7 @@ appUrl: "https://dev-what-should-eat.vercel.app/local"
 presentation:
   category: "내 주변 식당 추천"
   tagline: "오늘의 한 끼, 둘 중 하나로"
-  cover: "/images/projects/what-should-eat.svg"
+  cover: "/images/projects/what-should-eat.webp"
   accent: "#a44729"
   action: "주변 식당 찾기"
   highlights: [내 주변 추천, A/B 선택, 기기 기록]

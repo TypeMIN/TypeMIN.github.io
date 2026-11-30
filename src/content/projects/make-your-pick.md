@@ -7,7 +7,7 @@ appUrl: "https://dev-make-your-pick.vercel.app/"
 presentation:
   category: "주제별 예측 공간"
   tagline: "우리가 고른 결과, 함께 보는 순위"
-  cover: "/images/projects/make-your-pick.svg"
+  cover: "/images/projects/make-your-pick.webp"
   accent: "#2548ee"
   action: "예측 공간 열기"
   highlights: [공개·초대 공간, 월드컵 아카이브, 점수·순위]
