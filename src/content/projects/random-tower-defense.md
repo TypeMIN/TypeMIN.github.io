@@ -3,11 +3,13 @@ title: "랜덤 타워 디펜스"
 summary: "빈 거점에 무작위 타워를 소환하고 같은 타워를 합쳐 10번의 웨이브를 막는 1인용 디펜스 게임."
 tags: [Next.js, TypeScript, PWA]
 featured: true
+appUrl: "https://dev-random-tower-defense.vercel.app/"
 presentation:
   category: "타워 디펜스 · 개발 중"
   tagline: "어디에 소환하고, 언제 합칠까"
   cover: "/images/projects/random-tower-defense.svg"
   accent: "#47548b"
+  action: "게임 열기"
 ---
 
 ## 한 판의 흐름
