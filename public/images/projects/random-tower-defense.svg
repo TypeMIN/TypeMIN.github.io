@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" stroke="#6875a0" stroke-opacity=".18"/>
+    </pattern>
+    <g id="tower">
+      <ellipse cx="1" cy="18" rx="43" ry="14" fill="#222b45" opacity=".4"/>
+      <path d="m-35 0 35-15L35 0v12L0 27l-35-15z" fill="#59699b"/>
+      <path d="m-35 0 35-15L35 0 0 15z" fill="#a4b6df"/>
+      <path d="M-24-23 0-34l24 11v26L0 14-24 3z" fill="#8196cc"/>
+      <path d="m0-12 24-11v26L0 14z" fill="#6076aa"/>
+      <path d="m-24-23 24-11 24 11L0-12z" fill="#d2dff3"/>
+      <path d="m-5-27 31-21 9 10-31 22z" fill="#d5e7ef"/>
+      <path d="m26-48 9 10 4-3-8-10z" fill="#53658a"/>
+    </g>
+  </defs>
+  <rect width="640" height="360" fill="#303954"/>
+  <rect width="640" height="360" fill="url(#grid)"/>
+  <path id="road" d="M-22 240h139l68-72h150l64 69h97l66-71h102" stroke="#202943" stroke-width="47" stroke-linejoin="round"/>
+  <path d="M-22 240h139l68-72h150l64 69h97l66-71h102" stroke="#d5b17f" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 10"/>
+  <g fill="#f1aa76" stroke="#303954" stroke-width="3">
+    <path d="m80 230 15 10-15 10-10-10z"/>
+    <path d="m118 219 17-3 1 17-14 2z"/>
+    <path d="m211 158 15 10-15 10-10-10z"/>
+  </g>
+  <use href="#tower" transform="translate(182 112) scale(.82)"/>
+  <use href="#tower" transform="translate(295 239) scale(1.2)"/>
+  <use href="#tower" transform="translate(458 167) scale(.94)"/>
+  <g fill="#ffc387">
+    <path d="m300 146 7 7-7 7-7-7z"/>
+    <path d="m317 146 7 7-7 7-7-7z"/>
+  </g>
+</svg>
