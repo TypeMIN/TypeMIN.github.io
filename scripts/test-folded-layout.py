@@ -67,6 +67,16 @@ with sync_playwright() as pw:
                 if args.capture and name == "iPhone Duo cover portrait":
                     page.screenshot(path=args.capture.with_stem(args.capture.stem + "-scroll"))
                 page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+            if compact and path == "/":
+                title = page.locator(".brand-name")
+                original = title.inner_text()
+                title.evaluate("el => el.textContent = 'TypeMIN'.repeat(64)")
+                brand = page.locator(".wordmark").bounding_box()
+                action = page.locator(".header-github").bounding_box()
+                assert brand["x"] + brand["width"] < action["x"]
+                assert abs(brand["y"] - action["y"]) < 1
+                assert action["x"] + action["width"] < profile["width"] * .84
+                title.evaluate("(el, text) => el.textContent = text", original)
             for link in page.locator(".site-header a:visible").all():
                 assert link.evaluate("""el => {
                     const b = el.getBoundingClientRect(), pill = document.querySelector('#system-pill')?.getBoundingClientRect();

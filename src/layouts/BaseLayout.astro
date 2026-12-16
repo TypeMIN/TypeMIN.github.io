@@ -44,7 +44,7 @@ const navigation = [
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="site-header container">
-      <a class="wordmark" href="/" aria-label="TypeMIN 홈"><span class="brand-mark" aria-hidden="true">t.</span>{site.name}</a>
+      <a class="wordmark" href="/" aria-label="TypeMIN 홈"><span class="brand-mark" aria-hidden="true">t.</span><span class="brand-name">{site.name}</span></a>
       <nav aria-label="주 메뉴">
         {navigation.map(({ href, label }) => <a href={href} aria-current={(href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href)) ? 'page' : undefined}>{label}</a>)}
       </nav>

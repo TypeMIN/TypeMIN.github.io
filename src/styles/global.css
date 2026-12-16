@@ -281,7 +281,9 @@ html { scroll-padding-top: 110px; }
     padding-right: max(18%, calc(env(safe-area-inset-right, 0px) + 12px));
     background: var(--bg);
   }
-  .wordmark { justify-self: start; min-height: 44px; }
+  .wordmark { justify-self: start; max-width: 100%; min-height: 44px; }
+  .wordmark .brand-mark { flex-shrink: 0; }
+  .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .header-github { display: inline-flex; grid-area: 1 / 2; }
   .site-header nav {
     grid-column: 1 / -1;
