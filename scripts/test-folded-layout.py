@@ -58,6 +58,15 @@ with sync_playwright() as pw:
                 page.screenshot(path=args.capture)
             if args.baseline_only:
                 break
+            if path == "/":
+                header = page.locator(".site-header")
+                top = header.bounding_box()["y"]
+                page.evaluate("window.scrollTo({top: 320, behavior: 'instant'})")
+                assert page.evaluate("scrollY") >= 300
+                assert abs(header.bounding_box()["y"] - top) < 1 and top == 0
+                if args.capture and name == "iPhone Duo cover portrait":
+                    page.screenshot(path=args.capture.with_stem(args.capture.stem + "-scroll"))
+                page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
             for link in page.locator(".site-header a:visible").all():
                 assert link.evaluate("""el => {
                     const b = el.getBoundingClientRect(), pill = document.querySelector('#system-pill')?.getBoundingClientRect();
@@ -65,6 +74,8 @@ with sync_playwright() as pw:
                     return el.contains(hit) && (!pill || b.right <= pill.left || b.left >= pill.right ||
                         b.bottom <= pill.top || b.top >= pill.bottom);
                 }"""), (name, path, link.inner_text())
+                link.focus()
+                assert link.evaluate("el => el === document.activeElement")
                 link.click(trial=True)
             if path == "/":
                 assert page.locator(".featured-project, .project-placeholder").count() == 8
@@ -84,6 +95,7 @@ with sync_playwright() as pw:
         if not args.baseline_only:
             page.get_by_role("navigation").get_by_text("Portfolio", exact=True).click()
             assert page.url == origin + "/portfolio/"
+            assert page.locator("nav [aria-current=page]").inner_text() == "Portfolio"
             page.locator(".project-card h2 a").first.click()
             assert page.locator(".project-detail").count() == 1
         page.close()
