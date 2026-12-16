@@ -262,3 +262,58 @@ svg { flex-shrink: 0; }
   .about-identity h2 { font-size: 22px; margin-top: 18px; }
   .about-page-copy > p { font-size: 15px; }
 }
+
+/* A compact directory for short mobile windows. Only its masthead reserves
+   the upper trailing corner. Covers and content below use the whole canvas. */
+@media (max-width: 680px) and (max-height: 650px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    width: 100%;
+    min-height: 25vh;
+    min-height: 25dvh;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 2px 12px;
+    padding-block: max(4px, env(safe-area-inset-top, 0px)) 4px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(18%, calc(env(safe-area-inset-right, 0px) + 12px));
+    background: linear-gradient(110deg, var(--paper) 62%, var(--soft));
+  }
+  .wordmark { justify-self: start; min-height: 44px; }
+  .header-github { display: inline-flex; grid-area: 1 / 2; }
+  .site-header nav {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 6px;
+  }
+  .site-header nav a {
+    padding-inline: 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border-top: 1px solid var(--line);
+  }
+  .site-header nav a[aria-current] { color: var(--blue); background: var(--soft); }
+  .site-header nav a[aria-current]::after { display: none; }
+  html { scroll-padding-top: max(26dvh, calc(150px + env(safe-area-inset-top, 0px))); }
+  .home-projects { margin-inline: -20px; }
+  .home-section-heading { margin-inline: 20px; }
+  .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .featured-project, .project-placeholder {
+    min-height: 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .featured-project {
+    display: grid;
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  }
+  .featured-project-cover .project-visual, .featured-project-cover { height: 100%; }
+  .featured-project-cover .project-visual { aspect-ratio: auto; }
+  .featured-project-cover .project-number { inset: 8px auto auto 8px; }
+  .featured-project-action { padding-top: 8px; overflow-wrap: anywhere; }
+  .project-placeholder { padding-inline: 20px; }
+  .site-footer { padding-bottom: max(25px, env(safe-area-inset-bottom, 0px)); }
+}
