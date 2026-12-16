@@ -27,11 +27,9 @@ profiles = json.loads(subprocess.check_output([
     "const p = await import(process.argv[1]); console.log(JSON.stringify([...p.mobileProfiles, ...p.desktopProfiles]))",
     args.profiles.resolve().as_uri(),
 ]))
-names = {"iPhone Duo cover portrait", "iPhone Duo cover portrait expanded",
-         "iPhone Duo cover landscape", "iPhone Duo open split", "iPhone compact portrait",
-         "Galaxy Z Flip8 cover proxy portrait", "Desktop 1366x768"}
-selected = {p["name"]: p for p in profiles if p["name"] in names}
-assert selected.keys() == names
+# Run every named layout on the installed engine. Desktop entries repeat
+# the same geometry for both engines in the canonical module.
+selected = {p["name"]: p for p in profiles}
 server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(QuietHandler, directory=args.dist))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 origin = f"http://127.0.0.1:{server.server_port}"
@@ -62,10 +60,19 @@ with sync_playwright() as pw:
                 header = page.locator(".site-header")
                 top = header.bounding_box()["y"]
                 page.evaluate("window.scrollTo({top: 320, behavior: 'instant'})")
-                assert page.evaluate("scrollY") >= 300
+                assert page.evaluate("scrollY >= Math.min(300, document.documentElement.scrollHeight - innerHeight)")
                 assert abs(header.bounding_box()["y"] - top) < 1 and top == 0
                 if args.capture and name == "iPhone Duo cover portrait":
                     page.screenshot(path=args.capture.with_stem(args.capture.stem + "-scroll"))
+                if compact:
+                    action = page.locator(".header-github")
+                    destination = action.get_attribute("href")
+                    page.context.route(destination, lambda route: route.fulfill(body="Local GitHub fixture"))
+                    with page.expect_popup() as popup:
+                        action.tap()
+                    popup.value.wait_for_load_state()
+                    assert popup.value.url.rstrip("/") == destination.rstrip("/")
+                    popup.value.close()
                 page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
             if compact and path == "/":
                 title = page.locator(".brand-name")
@@ -109,6 +116,7 @@ with sync_playwright() as pw:
             page.locator(".project-card h2 a").first.click()
             assert page.locator(".project-detail").count() == 1
         page.close()
+        print(name, "passed", flush=True)
     browser.close()
 server.server_close()
 print(f"{visits} route/profile cases verified")
