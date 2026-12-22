@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title">
+  <title id="title">Bullet Circuit 프로젝트 일러스트</title>
+  <defs>
+    <linearGradient id="space" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#080e1c"/><stop offset="1" stop-color="#182b52"/>
+    </linearGradient>
+    <radialGradient id="planet">
+      <stop stop-color="#4767a0"/><stop offset=".85" stop-color="#1d3058"/><stop offset="1" stop-color="#203d69"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#space)" d="M0 0h960v540H0z"/>
+  <circle cx="648" cy="125" r="190" fill="url(#planet)" opacity=".73"/>
+  <path d="M-30 525 989 164M-20 580 985 226M-38 454 987 103" fill="none" stroke="#8eb6ff" opacity=".18" stroke-width="3"/>
+  <path d="M107 99h3m73 232h6m-64 79h5m126-254h5m68 40h3m528-55h5m-68 231h5m64-48h3m-570-37h6m166-221h5" fill="none" stroke="#e9f2ff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  <g transform="translate(493 317) rotate(38)">
+    <path d="M-10 70 0 143l10-73Z" fill="#91d9ff" opacity=".7"/>
+    <path d="M0-103 23-17 77 50 37 73 21 59l-21 34-21-34-16 14-40-23 54-67Z" fill="#a8c5ef" stroke="#dcecff" stroke-width="4"/>
+    <path d="M0-70 14 7 0 27-14 7Z" fill="#183d62"/>
+    <path d="m24 22 31 28-25 9m-54-37-31 28 25 9" fill="none" stroke="#4d709d" stroke-width="8"/>
+  </g>
+  <path d="m319 136 23 35m447 44-30 15M391 82l13 23m342-62-18 21m52 354-33 14" stroke="#ffb170" stroke-width="5" stroke-linecap="round"/>
+</svg>
